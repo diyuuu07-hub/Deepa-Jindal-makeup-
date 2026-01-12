@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepika Jindal | Luxury Makeup Artist</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #fff;
+    color: #333;
+}
+header {
+    background: linear-gradient(to right, #000, #3a3a3a);
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+}
+header h1 {
+    font-size: 36px;
+}
+header p {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.services {
+    background: #f8f8f8;
+}
+.service-box {
+    display: inline-block;
+    width: 260px;
+    margin: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.gallery img {
+    width: 260px;
+    height: 340px;
+    object-fit: cover;
+    margin: 10px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.booking {
+    background: #000;
+    color: white;
+}
+.booking button {
+    padding: 15px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 50px;
+    background: #c9a24d;
+    color: black;
+    cursor: pointer;
+}
+
+footer {
+    background: #111;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+/* AI Chat Box */
+#chatBox {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 300px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    display: none;
+}
+#chatHeader {
+    background: black;
+    color: white;
+    padding: 10px;
+    border-radius: 15px 15px 0 0;
+}
+#chatBody {
+    padding: 10px;
+    height: 200px;
+    overflow-y: auto;
+    font-size: 14px;
+}
+#chatInput {
+    display: flex;
+}
+#chatInput input {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    outline: none;
+}
+#chatInput button {
+    padding: 8px;
+    background: black;
+    color: white;
+    border: none;
+}
+
+#chatToggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: black;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Deepika Jindal</h1>
+    <p>Luxury Professional Makeup Artist</p>
+</header>
+
+<section class="services">
+    <h2>Luxury Makeup Services</h2>
+    <div class="service-box">Bridal Makeup</div>
+    <div class="service-box">Party Makeup</div>
+    <div class="service-box">Engagement Makeup</div>
+    <div class="service-box">Reception Makeup</div>
+    <div class="service-box">HD & Airbrush Makeup</div>
+</section>
+
+<section class="gallery">
+    <h2>Luxury Makeup Gallery</h2>
+    <!-- AI Luxury Photo Placeholders -->
+    <img src="https://source.unsplash.com/featured/?luxury-makeup" />
+    <img src="https://source.unsplash.com/featured/?bridal-makeup" />
+    <img src="https://source.unsplash.com/featured/?makeup-artist" />
+    <img src="https://source.unsplash.com/featured/?beauty-model" />
+</section>
+
+<section class="booking">
+    <h2>Book Your Slot Now</h2>
+    <p>For all luxury makeup bookings</p>
+    <br>
+    <button onclick="window.open('https://wa.me/919501772918')">
+        Book on WhatsApp
+    </button>
+    <p style="margin-top:15px;">Call: +91 95017 72918</p>
+</section>
+
+<footer>
+    © 2026 Deepika Jindal Makeup Artist | All Rights Reserved
+</footer>
+
+<!-- AI Chat -->
+<div id="chatToggle" onclick="toggleChat()">💬</div>
+
+<div id="chatBox">
+    <div id="chatHeader">AI Help Assistant</div>
+    <div id="chatBody">
+        <p><b>AI:</b> Hi! How can I help you with makeup booking?</p>
+    </div>
+    <div id="chatInput">
+        <input type="text" id="userMsg" placeholder="Type your message...">
+        <button onclick="sendMsg()">Send</button>
+    </div>
+</div>
+
+<script>
+function toggleChat() {
+    var chat = document.getElementById("chatBox");
+    chat.style.display = chat.style.display === "block" ? "none" : "block";
+}
+
+function sendMsg() {
+    var input = document.getElementById("userMsg");
+    var msg = input.value;
+    if(msg === "") return;
+
+    var chatBody = document.getElementById("chatBody");
+    chatBody.innerHTML += "<p><b>You:</b> " + msg + "</p>";
+    chatBody.innerHTML += "<p><b>AI:</b> Please contact on WhatsApp for booking & prices.</p>";
+    input.value = "";
+    chatBody.scrollTop = chatBody.scrollHeight;
+}
+</script>
+
+</body>
+</html>
